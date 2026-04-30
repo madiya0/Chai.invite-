@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шәй шақыру ☕</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffe4ec, #ff9fba);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  text-align: center;
+  padding: 30px;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 38px;
+  color: #2b2b2b;
+  text-shadow: 1px 1px 0 white;
+}
+
+button {
+  padding: 16px 30px;
+  border: none;
+  border-radius: 16px;
+  font-size: 21px;
+  cursor: pointer;
+  position: absolute;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+}
+
+#no {
+  background: #ff1744;
+  color: white;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  transition: 0.18s ease;
+}
+
+#yes {
+  background: #00a83b;
+  color: white;
+  display: none;
+  left: 50%;
+  top: 75%;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.showYes {
+  display: block !important;
+  animation: yesPop 0.9s ease forwards, pulse 1s infinite 1s;
+}
+
+@keyframes yesPop {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(-20deg); }
+  60% { transform: translate(-50%, -50%) scale(1.5) rotate(8deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.15); }
+}
+
+.message {
+  position: absolute;
+  top: 68%;
+  width: 100%;
+  text-align: center;
+  font-size: 23px;
+  font-weight: bold;
+  color: #7a0030;
+  opacity: 0;
+  z-index: 3;
+  padding: 0 20px;
+}
+
+.showMessage {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 4s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.5) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.5) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.final {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 192, 203, 0.96);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+  padding: 25px;
+}
+
+.final.showFinal {
+  display: flex;
+  animation: boom 0.5s ease;
+}
+
+@keyframes boom {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.final h2 {
+  font-size: 38px;
+  color: #7a0030;
+  margin-bottom: 10px;
+}
+
+.final p {
+  font-size: 23px;
+  font-weight: bold;
+  color: #2b2b2b;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 29px; }
+  button { font-size: 18px; padding: 14px 23px; }
+  .message { font-size: 19px; }
+  .final h2 { font-size: 30px; }
+  .final p { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Менімен шәй ішесіз бе? ☕</h1>
+</div>
+
+<button id="no">Жоқ</button>
+<button id="yes">Иә 💚</button>
+
+<div class="message" id="message">Жарайды, қоймай қойдыңыз ғой 😄</div>
+
+<div class="final" id="final">
+  <div>
+    <h2>Урааа! Шәй date болды ☕💘</h2>
+    <p>Енді артқа жол жоқ 😌</p>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+const finalScreen = document.getElementById("final");
+
+let count = 0;
+
+function moveNoButton() {
+  count++;
+
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.transform = "rotate(" + (Math.random() * 40 - 20) + "deg)";
+
+  if (count >= 6) {
+    yesBtn.classList.add("showYes");
+    message.classList.add("showMessage");
+    noBtn.innerText = "Қаштым 😝";
+  }
+
+  createHeart();
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+yesBtn.addEventListener("click", () => {
+  finalScreen.classList.add("showFinal");
+  for (let i = 0; i < 45; i++) {
+    setTimeout(createHeart, i * 55);
+  }
+});
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = ["💖","💕","💗","💘","☕"][Math.floor(Math.random() * 5)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.top = "100vh";
+  heart.style.fontSize = (18 + Math.random() * 25) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 4000);
+}
+</script>
+
+</body>
+</html>
